@@ -1,0 +1,30 @@
+# dependencies / runtime state
+node_modules/
+.ae-test/
+.ae-bridge/
+*.log
+
+# local secrets, tokens, certificates
+.env
+.env.*
+*.token
+*.pem
+*.key
+*.pfx
+
+# local archives and raw (unredacted) audit material — never publish
+*.zip
+*.bundle
+临时/
+docs/回归/_原始/
+docs/release-audit/_原始/
+
+# local AE artefacts
+*.aep
+*.aepx
+*.bak
+
+# editor / OS noise
+.DS_Store
+Thumbs.db
+Desktop.ini

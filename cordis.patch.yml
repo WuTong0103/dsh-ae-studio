@@ -1,0 +1,24 @@
+# dsh-ae-studio bundle registration (generic defaults).
+#
+# After Effects 可执行文件默认自动探测：Program Files\Adobe、各盘 RuanJian\adobe
+# 等位置下的 "Adobe After Effects 20xx\Support Files\AfterFX.exe"（取版本最高的）。
+# 需要固定时在 profile 的 cordis.patch.yml 里覆盖：
+#
+#   - id: ae-studio
+#     name: dsh-ae-studio
+#     config:
+#       aeExecutable: '<Adobe 安装目录>\Adobe After Effects 2026\Support Files\AfterFX.exe'
+- insert:
+    - id: ae-studio
+      name: dsh-ae-studio
+      config:
+        stateDir: ''    # 空 = 所有会话共用 %USERPROFILE%\.dsh-ae
+        pollMs: 100
+        timeoutMs: 120000
+        launchTimeoutMs: 240000
+        renderTimeoutMs: 1800000
+        maxOutputChars: 20000
+        restrictToWorkspace: true
+        registerSkill: true
+        backupOnApply: true
+        backupKeep: 30

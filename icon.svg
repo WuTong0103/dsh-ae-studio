@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="dsh-ae-studio">
+  <defs>
+    <linearGradient id="dshae-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6C453"/>
+      <stop offset="1" stop-color="#E4572E"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#14171C"/>
+  <path d="M13 43 C22 29 31 24 51 24" fill="none" stroke="url(#dshae-accent)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M30 30 L45 37 L30 44 Z" fill="url(#dshae-accent)" stroke-linejoin="round"/>
+  <rect x="12" y="49" width="24" height="4" rx="2" fill="#8E98A6"/>
+  <circle cx="48" cy="51" r="4" fill="#F6C453"/>
+</svg>
