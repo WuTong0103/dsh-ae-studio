@@ -34,6 +34,8 @@ DeepSeek Harness 把工具调用交给我，我把命令写进文件信箱；AE 
 
 ## 安装
 
+面向普通用户的逐步教程：[中文安装教程](INSTALL-GUIDE.zh.md) · [English install guide](INSTALL-GUIDE.en.md)。
+
 插件以 DSH bundle 形式装进 profile：
 
 ```

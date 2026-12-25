@@ -1,5 +1,7 @@
 # 安装与升级
 
+> 面向普通用户的逐步教程（不需要 Git、Node.js 或命令行）：**[中文安装教程](docs/INSTALL-GUIDE.zh.md)** · [English install guide](docs/INSTALL-GUIDE.en.md)。本文是技术参考摘要，安装步骤与教程一致。
+
 ## 前置条件
 
 - Adobe After Effects **2026（26.5x89 zh_CN）**实测；更早的 2024/2025 版本未在本版重测。
@@ -11,11 +13,11 @@
 
 ## 安装
 
-推荐 **Plugins → Add plugin → 选择本目录**（会写进 profile 的可回滚清单）。
+普通用户推荐 **Plugins → Add plugin**：选择**解压后第一层就包含 `package.json` 的文件夹**（例如 `dsh-ae-studio-0.38.1`，不要选它的上一层或内部子文件夹）。图形界面的完整步骤见 [中文安装教程](docs/INSTALL-GUIDE.zh.md)。
 
-也可以让 DSH 代理调用 `plugin_manager` 工具，参数 `action: "install_bundle"`、`target: "<本目录的绝对路径>"`。
+也可以让 DSH 代理调用 `plugin_manager` 工具，参数 `action: "install_bundle"`、`target: "<插件文件夹的绝对路径>"`。
 
-也可以下载 Releases 里的 `dsh-ae-studio-<版本>.tgz`：先校验 SHA-256，`tar -xzf` 解包，然后对解出的 `package` 目录执行上面任一安装方式。
+也可以下载 Releases 里的 `dsh-ae-studio-<版本>.tgz`（v0.38.1 的 SHA-256 校验值见 Release 页与安装教程）：先校验 SHA-256、解包，然后对解出的 `package` 目录执行上面任一安装方式。
 
 安装后**新开一个会话**，应能看到 72 个 `ae_*` 工具和 `ae-studio` 技能。
 
@@ -61,18 +63,18 @@ profile 的 `cordis.patch.yml` 里覆盖默认值：
 
 ## 升级
 
-1. 先备份 profile（`scripts/backup-profile.ps1`）。
+普通用户请按 [中文安装教程的「卸载、备份、升级与回退」](docs/INSTALL-GUIDE.zh.md) 操作；下面是技术要点：
+
+1. 备份：关闭 DSH / AE，复制 `%USERPROFILE%\.dsh-ae\`，并保存你改过的配置；开发者也可以运行 `scripts/backup-profile.ps1` 备份 profile。
 2. `plugin_manager remove_bundle dsh-ae-studio` → 再 `install_bundle` 指向新目录（同一个 `link:` 路径时，版本变了也需要 remove + install）。
 3. 打开 AE 的话，升级后第一次 `ae_launch` 会重新生成 bootstrap；旧 poller 由 `generation.txt` 作废。
 4. 备份不会被清空：`%USERPROFILE%\.dsh-ae\backups` 里按 `backupKeep` 轮转。
 
 ## 卸载
 
-```
-plugin_manager remove_bundle  target = dsh-ae-studio
-```
+在 DSH → **Plugins** 里找到 **After Effects 工作室 / dsh-ae-studio** → **Remove / Uninstall**；或让代理调用 `plugin_manager` 工具，`action: "remove_bundle"`、`target: "dsh-ae-studio"`。卸载后请新开一个会话。
 
-插件目录与 `%USERPROFILE%\.dsh-ae` 可保留（重装后撤销历史还在）；要彻底清掉就手动删这两处。
+你下载的插件文件夹与 `%USERPROFILE%\.dsh-ae`（日志、备份）不会自动删除：不再需要可手动删插件文件夹；`%USERPROFILE%\.dsh-ae` 里有 `.aep` 备份，确认不要了再删。完整说明见 [中文安装教程](docs/INSTALL-GUIDE.zh.md)。
 
 ## 自检
 

@@ -6,6 +6,8 @@
 
 简体中文 · [English](README.en.md)
 
+> **第一次安装？** 看面向普通用户的逐步教程（不需要 Git、Node.js、命令行）：**[中文安装教程](docs/INSTALL-GUIDE.zh.md)** · [English install guide](docs/INSTALL-GUIDE.en.md)
+
 只给 DeepSeek Harness 用的 Adobe After Effects 插件：72 个 `ae_*` 工具，经文件信箱驱动 AE ——
 建合成与关键帧、Illustrator 对象级拆层、BGM 卡点、联系表、自包含交付与 aerender 出片。
 不要 CEP，不要 ZXP，不改 Adobe 安装目录。
@@ -35,6 +37,8 @@ DeepSeek Harness session  →  ae_* tools  →  <stateDir>/bridge/{inbox,outbox,
 完整 72 个工具（含参数）见 [docs/TOOLS.md](docs/TOOLS.md)；逐项说明见 [docs/DETAIL.md](docs/DETAIL.md)。
 
 ## 安装
+
+> 新手请直接看 **[中文安装教程](docs/INSTALL-GUIDE.zh.md)**（含下载、SHA-256 校验、解压、目录选择、AE 设置与故障排查）；下面是要点摘要。
 
 ### 前置条件
 

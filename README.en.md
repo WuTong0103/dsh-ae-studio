@@ -6,6 +6,8 @@
 
 English · [简体中文](README.md)
 
+> **Installing for the first time?** Follow the step-by-step guide for non-developers (no Git, Node.js or command line needed): **[English install guide](docs/INSTALL-GUIDE.en.md)** · [中文安装教程](docs/INSTALL-GUIDE.zh.md)
+
 An Adobe After Effects plugin built only for DeepSeek Harness: 72 `ae_*` tools drive AE through a file inbox —
 compositions and keyframes, Illustrator object-level splitting, beat-mapped audio, contact sheets, self-contained delivery and aerender renders.
 No CEP, no ZXP, no changes to your Adobe installation.
@@ -35,6 +37,8 @@ DeepSeek Harness session  →  ae_* tools  →  <stateDir>/bridge/{inbox,outbox,
 See [docs/TOOLS.md](docs/TOOLS.md) for all 72 tools and their parameters, and [docs/DETAIL.md](docs/DETAIL.md) for details (Chinese).
 
 ## Install
+
+> New users: follow the **[English install guide](docs/INSTALL-GUIDE.en.md)** (download, SHA-256 verification, extraction, folder selection, AE setup and troubleshooting); the notes below are a summary.
 
 ### Requirements
 
