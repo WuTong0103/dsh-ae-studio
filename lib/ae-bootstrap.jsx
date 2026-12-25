@@ -7,7 +7,7 @@
  * ES3 ONLY. No JSON, no const/let, no arrow functions, no Array.map.
  * Never let an exception escape: a modal dialog would freeze AE.
  *
- * B:/DSH/AE/.state/bridge / bea0925c-0012-4881-b7e2-e1f5c5be259e / 100 are replaced by the host
+ * @@BRIDGE_DIR@@ / @@SESSION@@ / @@POLL_MS@@ are replaced by the host
  * plugin at launch time.
  */
 
