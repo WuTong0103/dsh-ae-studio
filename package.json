@@ -1,6 +1,6 @@
 {
   "name": "dsh-ae-studio",
-  "version": "0.38.0",
+  "version": "0.38.1",
   "description": "An After Effects 2026 plugin built only for DeepSeek Harness: 72 ae_* tools over a file-inbox bridge — structured comp/layer editing, Illustrator object splitting, beat-mapped audio, previews and self-contained delivery.",
   "type": "module",
   "main": "index.js",
@@ -19,6 +19,7 @@
     "scripts",
     "icon.svg",
     "README.md",
+    "README.en.md",
     "INSTALL.md",
     "CHANGELOG.md",
     "PROVENANCE.md",
@@ -65,5 +66,13 @@
     "check:live": "pwsh -NoProfile -File scripts/check.ps1 -Live",
     "backup-profile": "pwsh -File scripts/backup-profile.ps1",
     "archive": "pwsh -File scripts/archive.ps1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WuTong0103/dsh-ae-studio.git"
+  },
+  "homepage": "https://github.com/WuTong0103/dsh-ae-studio#readme",
+  "bugs": {
+    "url": "https://github.com/WuTong0103/dsh-ae-studio/issues"
   }
 }

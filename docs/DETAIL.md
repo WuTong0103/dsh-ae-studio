@@ -53,7 +53,7 @@ Plugins → Add plugin → 选择本目录
 
 ## 前置条件
 
-- 本机安装 Adobe After Effects（2024+，在 2026 / 26.5x89 zh_CN 上实测）；可选 Illustrator 2024+（仅拆层需要）。
+- 本机安装 Adobe After Effects 2026（26.5x89 zh_CN）实测；更早的 2024/2025 未在本版重测。可选 Illustrator 2026（30.8.1）实测（仅拆层需要）。
 - AE 的「首选项 → 脚本和表达式」里勾选**允许脚本写入文件和访问网络**。
 - 插件按本机实际存在的盘符动态探测常见 Adobe 安装位置（`Program Files\Adobe` 以及各盘的 `RuanJian\adobe` 工具目录下的 `Adobe After Effects 20xx`），取版本最高者；
   可用 `DSH_AE_ROOT` / `DSH_AI_ROOT` 追加搜索根目录，需要固定时在 profile 的 patch 里设置 `aeExecutable`。
@@ -71,7 +71,8 @@ Plugins → Add plugin → 选择本目录
 
 ## 版本
 
-当前 `0.38.0`。关键节点：0.27–0.30 接入 Freesound / Mixkit / Pixabay 素材；0.31 新增
+当前 `0.38.1`（相对 0.38.0 的发布后维护：英文 README、GitHub Actions、许可证表格修复与文档措辞修正，插件功能不变）。关键节点：0.27–0.30 接入 Freesound / Mixkit / Pixabay 素材；0.31 新增
 `ae_layer_map`、`ae_find_file`、联系表时间码；0.32 适配 DSH 0.3.0-rc.1；0.33 修复输出 schema；
-0.35 移除风格审计；0.36 命名/归类改为通用做法；0.37 重写发布信息（只面向 DSH 的定位）。
+0.35 移除风格审计；0.36 命名/归类改为通用做法；0.37 重写发布信息（只面向 DSH 的定位）；0.38 GitHub 首发（自制测试夹具、通用路径、许可证核验）；
+0.38.1 发布后维护（英文 README、GitHub Actions、许可证表格修复与兼容性措辞修正）。
 变更见 `CHANGELOG.md`，来源见 `PROVENANCE.md`。

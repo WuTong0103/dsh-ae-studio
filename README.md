@@ -1,8 +1,12 @@
 # dsh-ae-studio
 
-**An After Effects 2026 plugin built only for DeepSeek Harness.**
+[![CI](https://github.com/WuTong0103/dsh-ae-studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/WuTong0103/dsh-ae-studio/actions/workflows/ci.yml)
 
-只给 DeepSeek Harness 用的 After Effects 2026 插件：72 个 `ae_*` 工具，经文件信箱驱动 AE ——
+**An Adobe After Effects plugin built only for DeepSeek Harness — verified on After Effects 2026.**
+
+简体中文 · [English](README.en.md)
+
+只给 DeepSeek Harness 用的 Adobe After Effects 插件：72 个 `ae_*` 工具，经文件信箱驱动 AE ——
 建合成与关键帧、Illustrator 对象级拆层、BGM 卡点、联系表、自包含交付与 aerender 出片。
 不要 CEP，不要 ZXP，不改 Adobe 安装目录。
 
@@ -32,18 +36,31 @@ DeepSeek Harness session  →  ae_* tools  →  <stateDir>/bridge/{inbox,outbox,
 
 ## 安装
 
-**前置条件**
+### 前置条件
 
-- DSH **0.3.0-rc.1**（兼容 0.2.x）
-- Adobe After Effects 2024+（在 2026 / 26.5x89 zh_CN 上实测）
-- 可选：Adobe Illustrator 2024+（只有 `ae_split_layers` 需要）
-- AE 里勾选「首选项 → 脚本和表达式 → 允许脚本写入文件和访问网络」
+- DSH **0.3.0-rc.1**（本版实测）。`package.json` 的 `engines.dsh` 允许 `^0.2.0-rc.2 || ^0.3.0-rc.1`；0.2.x 属于声明范围，本版**未重测**。
+- Adobe After Effects **2026（26.5x89 zh_CN）**实测；更早的 2024/2025 版本未在本版重测。
+- 可选：Adobe Illustrator **2026（30.8.1）**实测（只有 `ae_split_layers` 需要）。
+- Node.js **>= 22.12**（仅从仓库运行离线测试时需要；插件本身运行在 DSH 宿主里）。
+- AE 里勾选「首选项 → 脚本和表达式 → 允许脚本写入文件和访问网络」。
 
-**装进 DSH profile**：DSH → **Plugins → Add plugin → 选择本目录**；或让代理执行：
+宿主依赖（`peerDependencies`，由 DSH 安装提供，**不随插件 npm 包分发**，两个都标为 optional）：
+`@deepseek-ai/dsh-tools` `^0.1.0-rc.6 || ^0.2.0-rc.2 || ^0.2.1-alpha.1 || ^0.3.0-rc.1` 与
+`@deepseek-ai/schemastery` `^3.18.1 || ^3.18.5-alpha.1`。本版实测宿主提供 `dsh-tools` 0.3.0-rc.3、`schemastery` 3.20.1，
+详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
+### 装进 DSH
+
+```powershell
+git clone https://github.com/WuTong0103/dsh-ae-studio.git
 ```
-plugin_manager install_bundle  target = <本目录的绝对路径>
-```
+
+然后二选一：
+
+1. 在 DSH 里 **Plugins → Add plugin**，选择克隆下来的目录。
+2. 让 DSH 代理调用 `plugin_manager` 工具：`{"action":"install_bundle","target":"<克隆目录的绝对路径>"}`。
+
+也可以下载 Releases 里的 `dsh-ae-studio-<版本>.tgz`，先校验 SHA-256，再 `tar -xzf` 解包，把解出的 `package` 目录按上面的方式安装。
 
 安装后**新开一个 DSH 会话**，应该看到 72 个 `ae_*` 工具和 `ae-studio` 技能。然后：
 
@@ -72,7 +89,7 @@ ae_status      # bridge.alive = true
 
 ## 兼容性与已知限制
 
-- DSH `^0.2.0-rc.2 || ^0.3.0-rc.1`；在 DSH 0.3.0-rc.1 上实测 72 个工具、技能、`ae_launch` / `ae_run_jsx` 正常。
+- DSH `^0.2.0-rc.2 || ^0.3.0-rc.1`；在 DSH 0.3.0-rc.1 上实测 72 个工具、技能、`ae_launch` / `ae_run_jsx` 正常；0.2.x 未在本版重测。
 - `.aep` 为 AE 26.x 格式；素材是链接而非嵌入（`ae_collect` 会打包）。
 - 启动时若弹「崩溃修复选项」请点**继续**（不要安全模式）；不要强杀 AE，退出用 `ae_quit`。
 - 中文版 AE 的渲染输出模板名是本地化的，`ae_templates` 会返回 `current`，直接传给 `ae_render` 的 `om_template`。
@@ -82,11 +99,14 @@ ae_status      # bridge.alive = true
 
 ```powershell
 node --import ./test/stubs/register.mjs test/offline.mjs   # 离线：72 个工具 + 模板占位符 + 围栏
-node test/preflight.mjs                                     # bootstrap 语法预检
+node test/preflight.mjs                                     # bootstrap 语法预检（Windows Script Host / cscript）
+npm pack                                                    # 检查 npm 安装包内容
 ```
 
-真机测试需要 AE（部分需要 Illustrator），脚本在 `test/live-*.mjs`。版本历史见 [CHANGELOG.md](CHANGELOG.md)，
-来源说明见 [PROVENANCE.md](PROVENANCE.md)，给外部模型的提示词简报见 [docs/PLUGIN-BRIEF.md](docs/PLUGIN-BRIEF.md)。
+GitHub Actions 工作流 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) 在 `windows-latest` 上跑 Node.js 语法检查、离线套件、ES3 预检和 `npm pack` 内容检查（Node 22.x / 24.x）。
+**真机 AE / Illustrator 测试需要本机安装对应 Adobe 应用，不在云端 CI 中运行**：脚本在 `test/live-*.mjs`、`test/split-smoke.mjs`。
+
+版本历史见 [CHANGELOG.md](CHANGELOG.md)，来源说明见 [PROVENANCE.md](PROVENANCE.md)，给外部模型的提示词简报见 [docs/PLUGIN-BRIEF.md](docs/PLUGIN-BRIEF.md)。
 
 ## 许可
 

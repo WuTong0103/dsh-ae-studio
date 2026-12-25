@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    name: Syntax, offline suite and preflight (Node ${{ matrix.node }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.x', '24.x']
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Node.js syntax check (all tracked .js and .mjs)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $files = @(git -c core.quotepath=false ls-files | Where-Object { $_ -match '\.(js|mjs)$' })
+          if ($files.Count -eq 0) { throw 'no JavaScript files found' }
+          foreach ($file in $files) {
+            node --check $file
+            if ($LASTEXITCODE -ne 0) { throw "node --check failed: $file" }
+          }
+          Write-Host "node --check OK: $($files.Count) files"
+
+      - name: Offline suite
+        run: node --import ./test/stubs/register.mjs test/offline.mjs
+
+      - name: Bootstrap ES3 syntax preflight (Windows Script Host)
+        run: node test/preflight.mjs
+
+  package:
+    name: npm pack check (Node 24)
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+
+      - name: Pack and inspect tarball
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lines = @(npm pack --silent)
+          if ($LASTEXITCODE -ne 0) { throw 'npm pack failed' }
+          $tgz = ($lines | Select-Object -Last 1).Trim()
+          if (-not $tgz -or -not (Test-Path -LiteralPath $tgz)) { throw 'npm pack produced no tarball' }
+          $entries = @(tar -tzf $tgz)
+          if ($LASTEXITCODE -ne 0) { throw 'tar -tzf failed' }
+          $required = @('package/LICENSE', 'package/THIRD-PARTY-NOTICES.md', 'package/README.md', 'package/README.en.md', 'package/package.json', 'package/index.js')
+          foreach ($entry in $required) {
+            if ($entries -notcontains $entry) { throw "missing from tarball: $entry" }
+          }
+          if (@($entries | Where-Object { $_ -match 'node_modules/' }).Count -gt 0) { throw 'node_modules must not be packed' }
+          Write-Host "npm pack OK: $tgz ($((Get-Item -LiteralPath $tgz).Length) bytes, $($entries.Count) entries)"
+          Get-FileHash -Algorithm SHA256 -LiteralPath $tgz
+
+      - name: Upload npm tarball as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-ae-studio-npm-package
+          path: dsh-ae-studio-*.tgz
+          if-no-files-found: error
+          retention-days: 7

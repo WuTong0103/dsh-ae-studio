@@ -1,3 +1,20 @@
+## 0.38.1 — 2026-12-25
+
+公开后的首轮维护版本：只改文档与 CI，不改插件功能（仍为 72 个工具）。
+
+### 文档
+
+- 新增完整英文 README（`README.en.md`）；与中文 README 互相链接；安装步骤、兼容性声明、宿主依赖与 `package.json` 对齐。
+- 兼容性措辞改为如实：DSH 0.3.0-rc.1 实测，0.2.x 属 `engines.dsh` 声明范围但本版未重测；AE / Illustrator 2026 实测，2024/2025 未在本版重测。
+- 安装说明写明 DSH 的两种安装方式（Plugins → Add plugin / `plugin_manager` 工具调用）及 Release `.tgz` 的安装方法。
+- 修复 `THIRD-PARTY-NOTICES.md` 表格：`peerDependencies` 行里的 `||` 未转义，GitHub 渲染时把一行拆成多列；并补充 CI 使用的 GitHub Actions（MIT，不随包分发）。
+- DETAIL / PLUGIN-BRIEF / PROVENANCE 当前版本更新为 0.38.1；`package.json` 增加 repository / homepage / bugs 元数据。
+
+### 自动化
+
+- 新增 `.github/workflows/ci.yml`：`windows-latest` 上 Node 22.x / 24.x 的 `node --check`、离线套件、ES3 预检；Node 24 的 `npm pack` 内容检查（含 LICENSE、THIRD-PARTY-NOTICES.md，无 node_modules）。
+- 真机 AE / Illustrator 测试**不在**云端 CI 中运行（需要本机安装 Adobe 应用）。
+
 ## 0.38.0 — 2026-12-25
 
 GitHub 发布准备（含发布前审计整改，同一发布版本）。

@@ -1,6 +1,6 @@
-# Third-Party Notices — dsh-ae-studio v0.38.0
+# Third-Party Notices — dsh-ae-studio v0.38.1
 
-最终核验日期：2026-12-25 · 适用对象：dsh-ae-studio **v0.38.0** 公开快照。
+最终核验日期：2026-12-25 · 适用对象：dsh-ae-studio **v0.38.1**（依赖与 v0.38.0 相同；v0.38.1 未增删依赖）。
 
 本文件记录本插件**实际使用的第三方依赖**：名称、实际安装版本、许可证、版权声明、来源与分发方式。
 所有版本与许可证证据来自核验机器上**已安装的 DSH 宿主**（DSH 0.3.0-rc.1 桌面版，
@@ -14,7 +14,7 @@
 | `devDependencies` | **不存在**（无开发依赖） |
 | `optionalDependencies` | **不存在** |
 | `bundledDependencies` / `bundleDependencies` | **不存在**（不随包分发任何依赖） |
-| `peerDependencies` | `@deepseek-ai/dsh-tools`: `^0.1.0-rc.6 || ^0.2.0-rc.2 || ^0.2.1-alpha.1 || ^0.3.0-rc.1`<br>`@deepseek-ai/schemastery`: `^3.18.1 || ^3.18.5-alpha.1` |
+| `peerDependencies` | `@deepseek-ai/dsh-tools`: `^0.1.0-rc.6 \|\| ^0.2.0-rc.2 \|\| ^0.2.1-alpha.1 \|\| ^0.3.0-rc.1`<br>`@deepseek-ai/schemastery`: `^3.18.1 \|\| ^3.18.5-alpha.1` |
 | `peerDependenciesMeta` | 两者均 `optional: true`（由 DSH 宿主注入，不由 npm 自动安装） |
 | `package-lock.json` / `npm-shrinkwrap.json` / `yarn.lock` / `pnpm-lock.yaml` | **均不存在**（无 lockfile；实际版本以宿主安装为准） |
 
@@ -227,8 +227,8 @@ SOFTWARE.
 
 ## 5. 随插件分发的内容（npm pack 实测）
 
-- `npm pack` 产物：`dsh-ae-studio-0.38.0.tgz`。解包后顶层只有：`index.js`、`lib/`、`skills/`、`locale/`、`scripts/`、`docs/`、
-  `cordis.patch.yml`、`icon.svg`、`README.md`、`INSTALL.md`、`CHANGELOG.md`、`PROVENANCE.md`、`THIRD-PARTY-NOTICES.md`、`LICENSE`、`package.json`。
+- `npm pack` 产物：`dsh-ae-studio-0.38.1.tgz`（本版 41 个文件；v0.38.0 为 38 个）。解包后顶层只有：`index.js`、`lib/`、`skills/`、`locale/`、`scripts/`、`docs/`、
+  `cordis.patch.yml`、`icon.svg`、`README.md`、`README.en.md`、`INSTALL.md`、`CHANGELOG.md`、`PROVENANCE.md`、`THIRD-PARTY-NOTICES.md`、`LICENSE`、`package.json`。
 - **没有** `node_modules`、没有 `test/`、没有任何第三方文件；`THIRD-PARTY-NOTICES.md` 已加入 `files` 列表随包发布，`LICENSE` 由 npm 自动包含。
 - 5 个依赖的代码全部由 **DSH 宿主安装**提供（DSH 的安装目录内）；从 GitHub 克隆本仓库或让 DSH 以本目录安装插件时，
   宿主已经提供这两个 peer；插件不下载、不内嵌、不重新分发它们。
@@ -255,7 +255,18 @@ SOFTWARE.
   也未在 npm 包里出现。其许可为自定义非商用许可（Copyright (c) 2026 次元；GitHub 标 Other/NOASSERTION）；详见 `PROVENANCE.md`。
 - 外部素材服务（Freesound / Mixkit / Pixabay）只在运行时由脚本访问，仓库与 npm 包不含其内容；其服务条款未在此审阅。
 
-## 8. 核验局限
+## 8. 仅用于 CI 的 GitHub Actions（不是插件依赖）
+
+| Action | 用途 | 许可证（来源仓） | 分发方式 |
+|---|---|---|---|
+| `actions/checkout@v4` | CI 检出仓库 | MIT（`github.com/actions/checkout`） | 由 GitHub Actions 调用，不随 npm 包分发 |
+| `actions/setup-node@v4` | CI 安装 Node.js | MIT（`github.com/actions/setup-node`） | 由 GitHub Actions 调用，不随 npm 包分发 |
+| `actions/upload-artifact@v4` | CI 上传 npm 打包产物 | MIT（`github.com/actions/upload-artifact`） | 由 GitHub Actions 调用，不随 npm 包分发 |
+
+这三项只在 GitHub 托管的 CI 工作流中使用，不是运行时依赖，也不在 `package.json` / `node_modules` / npm 安装包中。
+2026-12-25 通过 GitHub API 读取三者仓库元数据均为 MIT。
+
+## 9. 核验局限
 
 - 版本与许可证证据来自本机安装的 DSH 0.3.0-rc.1（Windows 桌面版）的 `app.asar`。换一个 DSH 版本/平台，
   peer 解析到的版本可能不同（仍应在声明范围内）；发布其它版本前请重新运行核验。

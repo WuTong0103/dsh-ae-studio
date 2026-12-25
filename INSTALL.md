@@ -2,20 +2,20 @@
 
 ## 前置条件
 
-- Adobe After Effects 2024+（实测 **2026 / 26.5x89 zh_CN**）。
-- **（可选）Adobe Illustrator 2024+**：只有 `ae_split_layers`（对象级拆层）需要，其余 71 个工具不依赖。
+- Adobe After Effects **2026（26.5x89 zh_CN）**实测；更早的 2024/2025 版本未在本版重测。
+- **（可选）Adobe Illustrator 2026（30.8.1）**实测：只有 `ae_split_layers`（对象级拆层）需要，其余 71 个工具不依赖。
 - AE 里勾选 **首选项 → 脚本和表达式 → 允许脚本写入文件和访问网络**（不勾的话所有结果文件会静默失败）。
-- DSH 0.2.x / 0.3.x（插件跑在 Host 进程里，用 `defineTool` / `schemastery`；实测 **0.3.0-rc.1**）。
+- DSH：`engines.dsh` = `^0.2.0-rc.2 || ^0.3.0-rc.1`；本版在 **0.3.0-rc.1** 实测，0.2.x 未重测。
+- Node.js >= 22.12（仅从仓库运行离线测试时需要）。
+- 宿主依赖：`peerDependencies` 里的 `@deepseek-ai/dsh-tools` 与 `@deepseek-ai/schemastery` 由 DSH 安装提供，不随插件包分发；声明范围与实测版本见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
 ## 安装
 
-推荐用 Plugin Manager（会写进 profile 的可回滚清单）：
+推荐 **Plugins → Add plugin → 选择本目录**（会写进 profile 的可回滚清单）。
 
-```
-plugin_manager install_bundle  target = <本目录的绝对路径>
-```
+也可以让 DSH 代理调用 `plugin_manager` 工具，参数 `action: "install_bundle"`、`target: "<本目录的绝对路径>"`。
 
-或者：**Plugins → Add plugin → 选择本目录**。
+也可以下载 Releases 里的 `dsh-ae-studio-<版本>.tgz`：先校验 SHA-256，`tar -xzf` 解包，然后对解出的 `package` 目录执行上面任一安装方式。
 
 安装后**新开一个会话**，应能看到 72 个 `ae_*` 工具和 `ae-studio` 技能。
 
